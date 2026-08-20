@@ -1,6 +1,9 @@
 from flask import Flask, jsonify, request
+from routes.user_routes import user_bp
 
 app = Flask(__name__)
+
+app.register_blueprint(user_bp)
 
 @app.route('/', methods=['GET'])
 def index():
